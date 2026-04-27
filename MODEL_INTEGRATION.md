@@ -36,10 +36,6 @@ python model_server.py
 
 The server will run on `http://localhost:5000`
 
-If you are using a deployed Supabase Edge Function, the function must be able to reach your model server.
-- For local development with Supabase Functions, keep the function running locally.
-- For remote deployment, set `MODEL_SERVER_URL` in the function's environment to the public URL of your model server.
-
 ## Step 3: Test Integration
 
 1. Start your React app:
@@ -61,8 +57,6 @@ Then update the Edge Function to call your deployed API instead of `http://local
 
 ## Troubleshooting
 
-- If the model server doesn't start, check that `crop_model.pkl`, `model.pkl`, or the legacy scaler files exist and dependencies are installed
-- If you use separate files, place `model.pkl` and optionally `standscaler.pkl` or `minmaxscaler.pkl` in the project root
-- Test the server health at `http://localhost:5000/health`
+- If the model server doesn't start, check that `crop_model.pkl` exists and dependencies are installed
 - If predictions fail, verify your model's input features match the expected format (N, P, K, temperature, humidity, pH, rainfall)
 - Check the server logs for any errors

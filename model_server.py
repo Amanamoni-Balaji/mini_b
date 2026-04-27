@@ -5,63 +5,15 @@ import os
 
 app = Flask(__name__)
 
-# Paths for model files
-primary_model_path = 'crop_model.pkl'
-legacy_model_path = 'model.pkl'
-minmax_path = 'minmaxscaler.pkl'
-stand_path = 'standscaler.pkl'
-
-model = None
-scaler_minmax = None
-scaler_stand = None
-def load_pickle(path):
-    with open(path, 'rb') as f:
-        return pickle.load(f)
-
-if os.path.exists(primary_model_path):
-    try:
-        model = load_pickle(primary_model_path)
-        print(f"Loaded model from {primary_model_path}")
-    except Exception as e:
-        print(f"Failed to load {primary_model_path}: {e}")
-
-if model is None and os.path.exists(legacy_model_path):
-    try:
-        model = load_pickle(legacy_model_path)
-        print(f"Loaded model from {legacy_model_path}")
-    except Exception as e:
-        print(f"Failed to load {legacy_model_path}: {e}")
-
-if os.path.exists(stand_path):
-    try:
-        scaler_stand = load_pickle(stand_path)
-        print(f"Loaded scaler from {stand_path}")
-    except Exception as e:
-        print(f"Failed to load {stand_path}: {e}")
-
-if os.path.exists(minmax_path):
-    try:
-        scaler_minmax = load_pickle(minmax_path)
-        print(f"Loaded scaler from {minmax_path}")
-    except Exception as e:
-        print(f"Failed to load {minmax_path}: {e}")
-
-if model is None:
-    print("Model file not found. Expected crop_model.pkl or model.pkl")
-else:
+# Load the model
+model_path = 'crop_model.pkl'
+if os.path.exists(model_path):
+    with open(model_path, 'rb') as f:
+        model = pickle.load(f)
     print("Model loaded successfully")
-
-@app.route('/health', methods=['GET'])
-def health():
-    return jsonify({
-        'status': 'ok',
-        'model_loaded': model is not None,
-        'scaler_stand_loaded': scaler_stand is not None,
-        'scaler_minmax_loaded': scaler_minmax is not None,
-        'model_path': primary_model_path if os.path.exists(primary_model_path) else legacy_model_path if os.path.exists(legacy_model_path) else None,
-        'scaler_stand_path': stand_path if os.path.exists(stand_path) else None,
-        'scaler_minmax_path': minmax_path if os.path.exists(minmax_path) else None,
-    })
+else:
+    print(f"Model file {model_path} not found")
+    model = None
 
 # Crop labels (adjust based on your model's classes)
 crop_labels = [
@@ -89,41 +41,22 @@ def predict():
             float(data.get('rainfall', 0))
         ]
 
-        if scaler_minmax is not None:
-            features = scaler_minmax.transform([features])[0]
-        if scaler_stand is not None:
-            features = scaler_stand.transform([features])[0]
-
         prediction = model.predict([features])[0]
+        probabilities = model.predict_proba([features])[0]
 
-        probabilities = None
-        if hasattr(model, 'predict_proba'):
-            try:
-                probabilities = model.predict_proba([features])[0]
-            except Exception:
-                probabilities = None
-
-        if probabilities is not None:
-            top_indices = np.argsort(probabilities)[::-1][:3]
-            recommendations = [
-                {
-                    'crop': crop_labels[idx],
-                    'confidence': f"{probabilities[idx]*100:.1f}%"
-                }
-                for idx in top_indices
-            ]
-        else:
-            top_index = int(prediction) if isinstance(prediction, (np.integer, int)) else 0
-            recommendations = [{
-                'crop': crop_labels[top_index],
-                'confidence': 'N/A'
-            }]
-
-        top_crop = crop_labels[int(prediction)] if isinstance(prediction, (np.integer, int)) else str(prediction)
+        # Get top 3 predictions
+        top_indices = np.argsort(probabilities)[::-1][:3]
+        recommendations = [
+            {
+                'crop': crop_labels[idx],
+                'confidence': f"{probabilities[idx]*100:.1f}%"
+            }
+            for idx in top_indices
+        ]
 
         return jsonify({
             'recommendations': recommendations,
-            'top_crop': top_crop
+            'top_crop': crop_labels[prediction]
         })
 
     except Exception as e:
