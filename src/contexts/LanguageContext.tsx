@@ -22,8 +22,9 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const t = useCallback((key: string) => {
-    const trans = translations[language];
-    return (trans as any)?.[key] || (translations.en as any)?.[key] || key;
+    const trans = translations[language] as Record<string, string>;
+    const defaultTrans = translations.en as Record<string, string>;
+    return trans?.[key] || defaultTrans?.[key] || key;
   }, [language]);
 
   return (

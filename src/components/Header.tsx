@@ -24,9 +24,6 @@ const Header = () => {
     <header className="sticky top-0 z-50 w-full border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/80">
       <div className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2 group">
-          <div className="rounded-full bg-primary p-1.5 group-hover:scale-110 transition-transform">
-            <Leaf className="h-5 w-5 text-primary-foreground" />
-          </div>
           <span className="text-xl font-heading font-extrabold text-primary">
             {t('appName')}
           </span>

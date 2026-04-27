@@ -35,7 +35,7 @@ const Profile = () => {
   }, [profile, user]);
 
   const handleSave = async () => {
-    const { error } = await updateProfile(form as any);
+    const { error } = await updateProfile(form as Partial<typeof profile>);
     if (error) {
       toast({ title: "Error", description: String(error), variant: "destructive" });
     } else {

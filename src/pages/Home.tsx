@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import heroImg from "@/assets/hero-farm.jpg";
 
-const Index = () => {
+const Home = () => {
   const navigate = useNavigate();
   const { t } = useLanguage();
 
@@ -42,4 +42,4 @@ const Index = () => {
   );
 };
 
-export default Index;
+export default Home;

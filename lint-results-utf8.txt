@@ -1,0 +1,71 @@
+﻿
+D:\anti_agro\agro-smart-guide\src\components\IndiaMap.tsx
+  45:6  warning  React Hook useEffect has a missing dependency: 'onPositionSelect'. Either include it or remove the dependency array. If 'onPositionSelect' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+
+D:\anti_agro\agro-smart-guide\src\components\ui\badge.tsx
+  29:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+D:\anti_agro\agro-smart-guide\src\components\ui\button.tsx
+  47:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+D:\anti_agro\agro-smart-guide\src\components\ui\command.tsx
+  24:11  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+D:\anti_agro\agro-smart-guide\src\components\ui\form.tsx
+  129:10  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+D:\anti_agro\agro-smart-guide\src\components\ui\navigation-menu.tsx
+  111:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+D:\anti_agro\agro-smart-guide\src\components\ui\sidebar.tsx
+  636:3  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+D:\anti_agro\agro-smart-guide\src\components\ui\sonner.tsx
+  27:19  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+D:\anti_agro\agro-smart-guide\src\components\ui\textarea.tsx
+  5:18  error  An interface declaring no members is equivalent to its supertype  @typescript-eslint/no-empty-object-type
+
+D:\anti_agro\agro-smart-guide\src\components\ui\toggle.tsx
+  37:18  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+D:\anti_agro\agro-smart-guide\src\contexts\AuthContext.tsx
+   21:71  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+   21:88  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+   22:56  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+   24:54  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+   71:84  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  112:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+D:\anti_agro\agro-smart-guide\src\contexts\LanguageContext.tsx
+  26:22  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  26:57  error    Unexpected any. Specify a different type                                                                                        @typescript-eslint/no-explicit-any
+  36:14  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+D:\anti_agro\agro-smart-guide\src\pages\Profile.tsx
+  38:51  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\anti_agro\agro-smart-guide\src\pages\Results.tsx
+  41:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\anti_agro\agro-smart-guide\src\pages\Settings.tsx
+  18:61  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\anti_agro\agro-smart-guide\src\pages\features\VoiceInputFeature.tsx
+  24:33  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  65:42  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  65:79  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  82:36  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  89:35  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\anti_agro\agro-smart-guide\src\pages\features\WeatherFeature.tsx
+   73:21  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+   77:18  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+  103:19  error  Unexpected any. Specify a different type  @typescript-eslint/no-explicit-any
+
+D:\anti_agro\agro-smart-guide\tailwind.config.ts
+  104:13  error  A `require()` style import is forbidden  @typescript-eslint/no-require-imports
+
+Γ£û 31 problems (21 errors, 10 warnings)
+
+
